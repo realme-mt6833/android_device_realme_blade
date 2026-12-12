@@ -104,6 +104,9 @@ TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
 TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
+# Security patch level
+VENDOR_SECURITY_PATCH := 2025-07-01
+
 # Treble
 BOARD_VNDK_VERSION := current
 
