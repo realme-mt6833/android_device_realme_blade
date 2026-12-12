@@ -58,6 +58,37 @@ function blob_fixup() {
             "${PATCHELF}" --replace-needed "libalsautils.so" "libalsautils-v31.so" "${2}"
             grep -q "libstagefright_foundation-v33.so" "${2}" || "${PATCHELF}" --add-needed "libstagefright_foundation-v33.so" "${2}"
             ;;
+        vendor/bin/hw/camerahalserver|vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
+            "${PATCHELF}" --replace-needed "libbinder.so" "libbinder-v32.so" "${2}"
+            if [[ "${1}" == *"camera.provider@2.6-impl-mediatek.so" ]]; then
+                grep -q "libcamera_metadata_shim.so" "${2}" || "${PATCHELF}" --add-needed "libcamera_metadata_shim.so" "${2}"
+            fi
+            ;;
+        vendor/lib64/libmtkcam_stdutils.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
+            ;;
+        vendor/lib64/libmtkcam_featurepolicy.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --remove-needed "vendor.oplus.hardware.sendextcamcmd-V1-service-impl.so" "${2}"
+            "${PATCHELF}" --remove-needed "vendor.oplus.hardware.osense.client-V1-ndk_platform.so" "${2}"
+            "${PATCHELF}" --remove-needed "vendor.oplus.hardware.orms@1.0.so" "${2}"
+            "${PATCHELF}" --remove-needed "libormshalclient.so" "${2}"
+            ;;
+        vendor/lib64/lib3a.flash.so|vendor/lib64/libaaa_ltm.so|vendor/lib64/lib3a.sensors.color.so|vendor/lib64/lib3a.sensors.flicker.so|vendor/lib64/lib3a.ae.stat.so)
+            [ "$2" = "" ] && return 0
+            grep -q "liblog.so" "${2}" || "${PATCHELF}" --add-needed "liblog.so" "${2}"
+            ;;
+        vendor/lib64/libcam.utils.sensorprovider.so|vendor/lib64/liboplus_mtkcam_lightsensorprovider.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "libsensorndkbridge-v31.so" "${2}"
+            ;;
+        odm/lib64/libalCFR.so|odm/lib64/libAncHumBokeh.so|odm/lib64/libAncHumBokehPost.so|odm/lib64/libAncHumVideoBase.so|odm/lib64/libcalibverifyW_T.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --remove-rpath "${2}"
+            ;;
     esac
 }
 
