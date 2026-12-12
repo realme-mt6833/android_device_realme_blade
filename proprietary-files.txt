@@ -1544,6 +1544,13 @@ vendor/lib64/libmnl.so
 vendor/lib64/libviagpsrpc.so
 vendor/lib64/vendor.mediatek.hardware.lbs@1.0.so
 
+# Lights
+-vendor/bin/hw/android.hardware.lights-service.mediatek
+vendor/etc/init/lights-mtk-default.rc
+vendor/etc/vintf/manifest/lights-mtk-default.xml
+vendor/lib64/hw/lights.mt6833.so
+vendor/lib64/librgbwlightsensor.so
+
 # TEE
 -vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service
 -vendor/bin/hw/vendor.trustonic.soter@1.0-service
