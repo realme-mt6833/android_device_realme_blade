@@ -261,6 +261,10 @@ PYEOF
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "libsensorndkbridge-v31.so" "${2}"
             ;;
+        vendor/lib64/libwifi-hal-mtk.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --set-soname "libwifi-hal-mtk.so" "${2}"
+            ;;
     esac
 }
 

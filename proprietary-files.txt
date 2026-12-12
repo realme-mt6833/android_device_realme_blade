@@ -2100,3 +2100,22 @@ vendor/bin/hw/android.hardware.usb@1.2-service-mediatekv2
 vendor/etc/init/android.hardware.usb@1.2-service-mediatekv2.rc
 vendor/etc/vintf/manifest/android.hardware.usb@1.2-service-mediatekv2.xml
 
+# Wi-Fi
+-vendor/bin/wlan_assistant
+-vendor/bin/wmt_launcher
+-vendor/bin/wmt_loader
+odm/etc/ueventd.wifi.rc
+odm/etc/wifi/WMT_SOC.cfg
+odm/etc/wifi/wifi.cfg
+odm/etc/wifi/wifisar.cfg
+vendor/etc/gbe.cfg
+vendor/etc/init/init.connfem.rc
+vendor/etc/init/init.wlan_drv.rc
+vendor/etc/init/init.wmt_drv.rc
+vendor/etc/init/wlan_assistant.rc
+vendor/etc/vintf/manifest/vendor.oplus.hardware.wifi.supplicant.xml
+vendor/lib64/libconnfem.so
+vendor/lib64/libwapi.so
+vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so
+vendor/lib64/libwifitest.so
+vendor/lib64/meta_wifi_data.so
