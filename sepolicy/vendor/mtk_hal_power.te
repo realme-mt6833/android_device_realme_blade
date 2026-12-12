@@ -1,0 +1,1 @@
+dontaudit mtk_hal_power boot_status_prop:file r_file_perms;

@@ -1,0 +1,2 @@
+r_dir_file(mtk_hal_pq, vendor_proc_display)
+dontaudit mtk_hal_pq default_prop:file r_file_perms;

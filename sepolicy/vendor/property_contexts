@@ -1,0 +1,7 @@
+odm.oplus. u:object_r:vendor_oplus_prop:s0
+persist.odm.oplus. u:object_r:vendor_oplus_prop:s0
+persist.vendor.fingerprint. u:object_r:vendor_oplus_prop:s0
+persist.vendor.oplus. u:object_r:vendor_oplus_prop:s0
+ro.odm.oplus. u:object_r:vendor_oplus_prop:s0
+ro.vendor.oplus. u:object_r:vendor_oplus_prop:s0
+vendor.oplus. u:object_r:vendor_oplus_prop:s0

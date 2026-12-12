@@ -1,0 +1,3 @@
+type vendor_proc_display, fs_type, proc_type;
+allow proc_perfmgr proc:filesystem associate;
+allow vendor_proc_display proc:filesystem associate;

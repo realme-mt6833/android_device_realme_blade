@@ -132,6 +132,11 @@ ENABLE_VENDOR_RIL_SERVICE := true
 # Security patch level
 VENDOR_SECURITY_PATCH := 2025-07-01
 
+# SEPolicy
+BOARD_MTK_SEPOLICY_IS_LEGACY := true
+include device/mediatek/sepolicy_vndr/SEPolicy.mk
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 # Treble
 BOARD_VNDK_VERSION := current
 
