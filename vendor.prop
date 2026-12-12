@@ -130,6 +130,13 @@ ro.vendor.mtk_ufs_support=1
 ro.vendor.oplus.market.name=realme 9i 5G
 ro.vendor.rc=/vendor/etc/init/hw/
 
+# Neural Networks
+debug.mtk_tflite.target_nnapi=29
+ro.vendor.mtk_nn.option=A,B,E,F,Z
+ro.vendor.mtk_nn_baseline_support=1
+ro.vendor.mtk_nn_quant_preferred=1
+ro.vendor.mtk_nn_support=1
+
 # Display (Picture Quality)
 ro.vendor.mml.mtk_mml_support=0
 ro.vendor.mtk_aal_support=1
