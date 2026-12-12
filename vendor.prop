@@ -1,0 +1,22 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Platform
+ro.board.first_api_level=30
+ro.board.platform=mt6833
+ro.oplus.image.odm.type=22669
+ro.product.first_api_level=31
+ro.product.hw=22669
+ro.separate.soft=22669
+ro.soc.manufacturer=Mediatek
+ro.vendor.init.sensor.rc=init.sensor_2_0.rc
+ro.vendor.mediatek.platform=MT6833
+ro.vendor.mtk.sensor.support=yes
+ro.vendor.mtk_emmc_support=1
+ro.vendor.mtk_f2fs_enable=1
+ro.vendor.mtk_ufs_support=1
+ro.vendor.oplus.market.name=realme 9i 5G
+ro.vendor.rc=/vendor/etc/init/hw/
+
