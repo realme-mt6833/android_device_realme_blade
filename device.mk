@@ -189,6 +189,30 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.4.vendor \
     com.android.hardware.drm.clearkey
 
+# Gatekeeper
+PRODUCT_PACKAGES += \
+    android.hardware.gatekeeper@1.0-impl \
+    android.hardware.gatekeeper@1.0-service \
+    libgatekeeper.vendor:64
+
+# Keymaster
+PRODUCT_PACKAGES += \
+    android.hardware.keymaster-V3-ndk_platform.vendor \
+    android.hardware.keymaster@3.0.vendor \
+    android.hardware.keymaster@4.0.vendor \
+    android.hardware.keymaster@4.1.vendor \
+    libkeymaster4.vendor:64 \
+    libkeymaster41.vendor:64 \
+    libkeymaster4_1support.vendor:64 \
+    libkeymaster4support.vendor:64 \
+    libkeymaster_messages.vendor:64 \
+    libkeymaster_portable.vendor:64 \
+    libkeystore-engine-wifi-hidl \
+    libkeystore-wifi-hidl \
+    libnetutils.vendor \
+    libpuresoftkeymasterdevice.vendor:64 \
+    libsoft_attestation_cert.vendor:64
+
 # Init
 PRODUCT_PACKAGES += \
     fstab.mt6833 \
