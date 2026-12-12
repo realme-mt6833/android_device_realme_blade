@@ -1,0 +1,41 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on fs
+    # Update touchpanel firmware in case we ship newer firmware in /odm
+    write /proc/touchpanel/tp_fw_update 0
+    write /sys/class/oplus_chg/usb/otg_switch 1
+
+on boot
+    # Display nodes
+    chown system system /dev/oplus_display
+    chmod 0666 /dev/oplus_display
+    chown system system /sys/kernel/oplus_display/dimlayer_bl_en
+    chmod 0666 /sys/kernel/oplus_display/dimlayer_bl_en
+    chown system system /sys/kernel/oplus_display/hbm
+    chmod 0666 /sys/kernel/oplus_display/hbm
+    chown system system /sys/kernel/oplus_display/seed
+    chmod 0666 /sys/kernel/oplus_display/seed
+    chown system system /sys/kernel/oplus_display/LCM_CABC
+    chmod 0666 /sys/kernel/oplus_display/LCM_CABC
+    chown system system /sys/kernel/oplus_display/oplus_brightness
+    chmod 0666 /sys/kernel/oplus_display/oplus_brightness
+    chown system system /sys/kernel/oplus_display/oplus_max_brightness
+    chmod 0666 /sys/kernel/oplus_display/oplus_max_brightness
+
+    # Touchpanel nodes
+    chown system system /proc/touchpanel/double_tap_enable
+    chmod 0660 /proc/touchpanel/double_tap_enable
+    chown system system /proc/touchpanel/coordinate
+    chmod 0440 /proc/touchpanel/coordinate
+    chown system system /proc/touchpanel/game_switch_enable
+    chmod 0660 /proc/touchpanel/game_switch_enable
+    chown system system /proc/touchpanel/oplus_tp_direction
+    chmod 0660 /proc/touchpanel/oplus_tp_direction
+    chown system system /proc/touchpanel/oplus_tp_limit_enable
+    chmod 0660 /proc/touchpanel/oplus_tp_limit_enable
+
+on property:ro.boot.prjname=*
+    setprop ro.separate.soft ${ro.boot.prjname}
