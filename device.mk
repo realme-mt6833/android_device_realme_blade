@@ -64,6 +64,7 @@ PRODUCT_PACKAGES += \
 TARGET_EXCLUDES_AUDIOFX := true
 
 PRODUCT_PACKAGES += \
+    MtkInCallService \
     android.hardware.audio.service \
     android.hardware.audio@6.0-impl \
     android.hardware.audio@7.0-impl \
