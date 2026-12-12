@@ -1468,3 +1468,32 @@ vendor/firmware/remoteproc_scp
 vendor/firmware/soc2_2_ram_mcu_1_1_hdr.bin
 vendor/firmware/soc2_2_ram_mcu_1a_1_hdr.bin
 
+# Firmware (Display & Touch)
+odm/firmware/tp/22604/FW_ICNL9911C_TXD.bin
+odm/firmware/tp/22604/FW_ICNL9911C_TXD_FAE.bin
+odm/firmware/tp/22604/FW_NF_9883A_BOE.img
+odm/firmware/tp/22604/FW_NF_9883A_BOE_FAE.img
+odm/firmware/tp/22604/FW_NF_HX83102D_LS.img
+odm/firmware/tp/22604/FW_NF_HX83102D_LS_FAE.img
+odm/firmware/tp/22604/FW_NF_HX83102D_LS_TEST.img
+odm/firmware/tp/22604/FW_NF_HX83112F_TXD.img
+odm/firmware/tp/22604/FW_NF_HX83112F_TXD_FAE.img
+odm/firmware/tp/22604/FW_NF_HX83112F_TXD_TEST.img
+odm/firmware/tp/22604/FW_NF_NT36672C_TIANMA.bin
+odm/firmware/tp/22604/FW_NF_NT36672C_TIANMA_FAE.bin
+odm/firmware/tp/22604/FW_NF_NT36672C_TIANMA_TEST.bin
+odm/firmware/tp/22604/FW_TD4160_INX.img
+odm/firmware/tp/22604/FW_TD4160_INX_FAE.img
+odm/firmware/tp/22604/FW_TD4160_TRULY.img
+odm/firmware/tp/22604/FW_TD4160_TRULY_FAE.img
+odm/firmware/tp/22604/LIMIT_ICNL9911C_TXD.img
+odm/firmware/tp/22604/LIMIT_NF_9883A_BOE.img
+odm/firmware/tp/22604/LIMIT_NF_HX83102D_LS.img
+odm/firmware/tp/22604/LIMIT_NF_HX83112F_TXD.img
+odm/firmware/tp/22604/LIMIT_NF_NT36672C_TIANMA.img
+odm/firmware/tp/22604/LIMIT_TD4160_INX.img
+odm/firmware/tp/22604/LIMIT_TD4160_TRULY.img
+odm/firmware/tp/22631/FW_ICNL9911C_BOE.bin
+odm/firmware/tp/22631/FW_ICNL9911C_BOE_FAE.bin
+odm/firmware/tp/22631/LIMIT_ICNL9911C_BOE.img
+
