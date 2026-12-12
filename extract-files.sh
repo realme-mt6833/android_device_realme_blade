@@ -53,6 +53,11 @@ fi
 
 function blob_fixup() {
     case "${1}" in
+        vendor/lib*/hw/audio.primary.mt6833.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libalsautils.so" "libalsautils-v31.so" "${2}"
+            grep -q "libstagefright_foundation-v33.so" "${2}" || "${PATCHELF}" --add-needed "libstagefright_foundation-v33.so" "${2}"
+            ;;
     esac
 }
 
