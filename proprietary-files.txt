@@ -1497,3 +1497,9 @@ odm/firmware/tp/22631/FW_ICNL9911C_BOE.bin
 odm/firmware/tp/22631/FW_ICNL9911C_BOE_FAE.bin
 odm/firmware/tp/22631/LIMIT_ICNL9911C_BOE.img
 
+# Firmware (Wi-Fi)
+vendor/firmware/WIFI_RAM_CODE_soc2_2_1_1.bin
+vendor/firmware/WIFI_RAM_CODE_soc2_2_1a_1.bin
+vendor/firmware/soc2_2_ram_wifi_1_1_hdr.bin
+vendor/firmware/soc2_2_ram_wifi_1a_1_hdr.bin
+
