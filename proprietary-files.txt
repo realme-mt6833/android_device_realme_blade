@@ -1664,6 +1664,24 @@ vendor/lib64/vendor.mediatek.hardware.nvram@1.0.so
 vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so
 vendor/lib64/vendor.oplus.hardware.commondcs-V1-ndk_platform.so
 
+# Power
+odm/lib64/libormshalclient.so
+odm/lib64/libosenseaidlhalclient.so
+odm/lib64/libosensehalclient.so
+odm/lib64/vendor.oplus.hardware.orms@1.0.so
+odm/lib64/vendor.oplus.hardware.osense.client@1.0.so
+vendor/bin/chipinfo
+vendor/etc/init/bootperf.rc
+vendor/etc/init/chipinfo_init.rc
+vendor/etc/init/init.fpsgo.rc
+vendor/lib/hw/vendor.mediatek.hardware.mtkpower@1.2-impl.so
+vendor/lib/vendor.oplus.hardware.performance-V1-ndk_platform.so
+vendor/lib64/hw/vendor.mediatek.hardware.mtkpower@1.2-impl.so
+vendor/lib64/libpowerhalwrap_vendor.so
+vendor/lib64/vendor.mediatek.hardware.power@2.0.so
+vendor/lib64/vendor.oplus.hardware.osense.client-V1-ndk_platform.so
+vendor/lib64/vendor.oplus.hardware.performance-V1-ndk_platform.so
+
 # TEE
 -vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service
 -vendor/bin/hw/vendor.trustonic.soter@1.0-service
