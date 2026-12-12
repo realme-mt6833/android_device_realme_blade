@@ -213,6 +213,16 @@ PRODUCT_PACKAGES += \
     android.hardware.gnss@2.1.vendor \
     libcurl.vendor
 
+# HIDL
+PRODUCT_PACKAGES += \
+    libhardware \
+    libhardware.vendor \
+    libhidlmemory.vendor \
+    libhidltransport \
+    libhidltransport.vendor \
+    libhwbinder \
+    libhwbinder.vendor
+
 # IMS
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/com.android.hotwordenrollment.common.util.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.android.hotwordenrollment.common.util.xml \
@@ -445,6 +455,10 @@ PRODUCT_PACKAGES += \
 
 # Vendor Log Tag
 include $(LOCAL_PATH)/vendor_logtag.mk
+
+# Vendor service manager
+PRODUCT_PACKAGES += \
+    vndservicemanager
 
 # Wi-Fi
 PRODUCT_PACKAGES += \
