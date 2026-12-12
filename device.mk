@@ -195,6 +195,19 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service \
     libgatekeeper.vendor:64
 
+# GNSS
+PRODUCT_PACKAGES += \
+    android.hardware.gnss-V1-ndk.vendor \
+    android.hardware.gnss-V1-ndk_platform.vendor \
+    android.hardware.gnss.measurement_corrections@1.0.vendor \
+    android.hardware.gnss.measurement_corrections@1.1.vendor \
+    android.hardware.gnss.visibility_control@1.0.vendor \
+    android.hardware.gnss@1.0.vendor \
+    android.hardware.gnss@1.1.vendor \
+    android.hardware.gnss@2.0.vendor \
+    android.hardware.gnss@2.1.vendor \
+    libcurl.vendor
+
 # Keymaster
 PRODUCT_PACKAGES += \
     android.hardware.keymaster-V3-ndk_platform.vendor \
