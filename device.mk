@@ -54,6 +54,8 @@ PRODUCT_BUILD_SUPER_PARTITION := false
 
 # Fastbootd
 PRODUCT_PACKAGES += \
+    create_pl_dev \
+    create_pl_dev.recovery \
     fastbootd \
     otapreopt_script \
     update_engine \
