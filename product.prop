@@ -1,0 +1,8 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# F2FS & FUSE
+persist.fsck.disable_linear_lookup=on
+persist.sys.fuse.passthrough.enable=true
