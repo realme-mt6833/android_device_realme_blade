@@ -1975,6 +1975,26 @@ vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
 vendor/lib64/vendor.oplus.hardware.appradioaidl-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.radio-V2-ndk_platform.so
 
+# Sensors
+odm/etc/sensor/sensor_config.json
+odm/lib64/oplus.sensors.ssc.so
+vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek
+vendor/etc/init/android.hardware.sensors@2.0-service.multihal-mediatek.rc
+vendor/lib/libsensorndkbridge.so:vendor/lib/libsensorndkbridge-v31.so;FIX_SONAME
+vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so
+vendor/lib64/hw/sensors.mt6833.so
+vendor/lib64/libSensorSave.so
+vendor/lib64/libaal_cust.so
+vendor/lib64/libaal_key.so
+vendor/lib64/libaal_mtk.so
+vendor/lib64/libaalservice.so
+vendor/lib64/libhfmanager.so
+vendor/lib64/libhfmanagerwrapper.so
+vendor/lib64/libimgsensorca.so
+vendor/lib64/libksensor.so
+vendor/lib64/libsensor_custom.so
+vendor/lib64/libsensorndkbridge.so:vendor/lib64/libsensorndkbridge-v31.so;FIX_SONAME
+
 # TEE
 -vendor/bin/hw/vendor.mediatek.hardware.keymaster_attestation@1.1-service
 -vendor/bin/hw/vendor.trustonic.soter@1.0-service

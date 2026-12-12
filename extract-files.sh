@@ -214,6 +214,49 @@ PYEOF
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
             ;;
+        vendor/lib64/hw/sensors.mt6833.so)
+            [ "$2" = "" ] && return 0
+            python3 - "${2}" << 'PYEOF'
+import struct, sys
+path = sys.argv[1]
+with open(path, 'rb') as f:
+    data = bytearray(f.read())
+# Skip dead MTK WAKE_GESTURE (type 23) registration in SensorListV2::initSensorList()
+if struct.unpack_from('<I', data, 0x17a38)[0] in (0x6f00e400, 0x1400002c):
+    struct.pack_into('<I', data, 0x17a38, 0x1400002c)
+with open(path, 'wb') as f:
+    f.write(data)
+PYEOF
+            ;;
+        odm/lib64/oplus.sensors.ssc.so)
+            [ "$2" = "" ] && return 0
+            python3 - "${2}" << 'PYEOF'
+import struct, sys
+path = sys.argv[1]
+with open(path, 'rb') as f:
+    data = bytearray(f.read())
+# Map OPlus PICKUP_DETECT (handle 78) to SENSOR_TYPE_PICK_UP_GESTURE (25, WAKE_UP | ONE_SHOT_MODE)
+patches = [
+    (0x8168, 0xb9002bf6, 0x5280032b),
+    (0x816c, 0xb0ffffe8, 0xb9002beb),
+    (0x8174, 0xf803c3ff, 0x1280000b),
+    (0x8178, 0xf80343ff, 0xb9003beb),
+    (0x8180, 0xb0ffffe8, 0x528000ab),
+    (0x8184, 0x9115e508, 0x91165508),
+    (0x818c, 0x3c8583e3, 0xf90033eb),
+    (0xbf50, 0x35002228, 0xb9400c2a),
+    (0xbf58, 0x52800929, 0x52800329),
+    (0xbf5c, 0x72a00029, 0x3500004a),
+    (0xbf60, 0x321f0129, 0x39002429),
+]
+for off, orig, repl in patches:
+    cur = struct.unpack_from('<I', data, off)[0]
+    if cur in (orig, repl):
+        struct.pack_into('<I', data, off, repl)
+with open(path, 'wb') as f:
+    f.write(data)
+PYEOF
+            ;;
         vendor/lib64/libaalservice.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "libsensorndkbridge-v31.so" "${2}"
