@@ -1264,6 +1264,12 @@ vendor/lib64/vendor.oplus.hardware.cameraextension-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.sendextcamcmd-V1-ndk_platform.so
 
+# Charger
+odm/bin/hw/vendor.oplus.hardware.charger-V3-service
+odm/etc/init/vendor.oplus.hardware.charger-V3-service.rc
+odm/etc/vintf/manifest/manifest_oplus_charger_aidl.xml
+odm/lib64/vendor.oplus.hardware.charger-V3-ndk_platform.so
+
 # Display
 -vendor/bin/fuelgauged
 -vendor/bin/fuelgauged_nvram

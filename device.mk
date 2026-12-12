@@ -189,6 +189,11 @@ PRODUCT_PACKAGES += \
     android.hardware.drm@1.4.vendor \
     com.android.hardware.drm.clearkey
 
+# Health
+PRODUCT_PACKAGES += \
+    android.hardware.health-service.mediatek \
+    android.hardware.health-service.mediatek-recovery
+
 # Gatekeeper
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
