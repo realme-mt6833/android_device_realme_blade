@@ -89,6 +89,21 @@ ro.vendor.composer_version=2.3
 ro.vendor.mtk_aod_support=1
 ro.vendor.mtk_ovl_bringup=0
 
+# DRM
+drm.service.enabled=true
+media.c2.dmabuf.padding=3072
+ro.netflix.bsp_rev=MTK6833-32817-1
+ro.vendor.jpeg_decode_sw_opt=1
+ro.vendor.mtk_sec_video_path_support=1
+ro.vendor.mtk_svp_on_mtee_support=1
+ro.vendor.mtk_video_hevc_enc_support=1
+ro.vendor.mtk_wfd_support=1
+ro.vendor.mtk_widevine_drm_l1_support=1
+ro.vendor.wfd.dummy.enable=0
+ro.vendor.wfd.iframesize.level=0
+vendor.media.heif.highThreshold=20
+vendor.mtk.vdec.waitkeyframeforplay=15
+
 # Platform
 ro.board.first_api_level=30
 ro.board.platform=mt6833

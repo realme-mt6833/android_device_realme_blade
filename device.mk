@@ -147,6 +147,10 @@ PRODUCT_PACKAGES += \
     libexif.vendor \
     libpng.vendor
 
+# CAS
+PRODUCT_PACKAGES += \
+    android.hardware.cas@1.2-service-lazy
+
 # Cgroup
 PRODUCT_COPY_FILES += \
     system/core/libprocessgroup/profiles/cgroups_30.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
@@ -169,6 +173,15 @@ PRODUCT_PACKAGES += \
     libpower.vendor:64 \
     libui.vendor \
     libutilscallstack.vendor
+
+# DRM
+PRODUCT_PACKAGES += \
+    android.hardware.drm@1.0.vendor \
+    android.hardware.drm@1.1.vendor \
+    android.hardware.drm@1.2.vendor \
+    android.hardware.drm@1.3.vendor \
+    android.hardware.drm@1.4.vendor \
+    com.android.hardware.drm.clearkey
 
 # Init
 PRODUCT_PACKAGES += \
