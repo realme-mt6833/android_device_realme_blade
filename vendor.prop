@@ -149,6 +149,14 @@ ro.vendor.mtk_ufs_support=1
 ro.vendor.oplus.market.name=realme 9i 5G
 ro.vendor.rc=/vendor/etc/init/hw/
 
+# LMK
+ro.lmk.kill_timeout_ms=100
+ro.lmk.psi_partial_stall_ms=100
+ro.lmk.swap_free_low_percentage=10
+ro.lmk.swap_util_max=100
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=10
+
 # Neural Networks
 debug.mtk_tflite.target_nnapi=29
 ro.vendor.mtk_nn.option=A,B,E,F,Z
@@ -246,3 +254,8 @@ ro.vendor.radio.max.multisim=dsds
 ro.vendor.sim_me_lock_mode=3
 telephony.active_modems.max_count=2
 telephony.lteOnCdmaDevice=1
+
+# ZRAM writeback
+ro.zram.mark_idle_delay_mins=60
+ro.zram.first_wb_delay_mins=180
+ro.zram.periodic_wb_delay_hours=24

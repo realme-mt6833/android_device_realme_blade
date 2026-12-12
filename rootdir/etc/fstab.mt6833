@@ -70,6 +70,3 @@ odm                                  /odm                      ext4     ro      
 /dev/block/by-name/pi_img            /pi_img                   emmc     defaults                                                                                                                                                             defaults
 /dev/block/by-name/boot_para         /boot_para                emmc     defaults                                                                                                                                                             defaults
 /dev/block/by-name/otp               /otp                      emmc     defaults                                                                                                                                                             defaults
-
-# ZRAM
-/dev/block/zram0                     none                      swap     defaults                                                                                                                                                             zramsize=55%,max_comp_streams=8,zram_backingdev_size=512M
