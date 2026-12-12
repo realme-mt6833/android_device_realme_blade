@@ -94,6 +94,130 @@ function blob_fixup() {
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
             "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "libsensorndkbridge-v31.so" "${2}"
             ;;
+        odm/etc/init/vendor.oplus.hardware.biometrics.fingerprint@2.1-service.rc)
+            [ "$2" = "" ] && return 0
+            sed -i '/^service oplus_fingerprints_sh/,/^$/d' "${2}"
+            ;;
+        odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service)
+            [ "$2" = "" ] && return 0
+            python3 - "${2}" << 'PYEOF'
+import struct, sys
+path = sys.argv[1]
+with open(path, 'rb') as f:
+    data = bytearray(f.read())
+patches = [
+    (0x358fc, 0xf9401e94, 0x140001e5),
+    (0x35984, 0xa9067fff, 0x140001c3),
+    (0x35b5c, 0xf9401e94, 0x1400014d),
+    (0x372fc, 0xf9401e94, 0x14000276),
+    (0x37488, 0xb9801ab6, 0x14000213),
+    (0x376f0, 0xf9401e94, 0x14000179),
+    (0x37afc, 0xf9401e94, 0x14000023),
+    (0x30bec, 0xb9801a96, 0x1400035c),
+    (0x30fc0, 0xf9401eb4, 0x14000267),
+    (0x31048, 0xf9401eb4, 0x14000245),
+    (0x31814, 0xf9401eb4, 0x14000023),
+]
+for off, orig, repl in patches:
+    cur = struct.unpack_from('<I', data, off)[0]
+    if cur in (orig, repl):
+        struct.pack_into('<I', data, off, repl)
+with open(path, 'wb') as f:
+    f.write(data)
+PYEOF
+            ;;
+        vendor/etc/init/vendor.mediatek.hardware.keymaster_attestation@1.1-service.rc)
+            [ "$2" = "" ] && return 0
+            sed -i '/interface vendor\.mediatek\.hardware\./d' "${2}"
+            ;;
+        vendor/bin/mnld)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "libsensorndkbridge-v31.so" "${2}"
+            ;;
+        vendor/bin/hw/android.hardware.gnss-service.mediatek|vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so|vendor/lib64/hw/android.hardware.gnss@2.1-impl-mediatek.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "android.hardware.gnss-V1-ndk_platform.so" "android.hardware.gnss-V1-ndk.so" "${2}"
+            ;;
+        vendor/lib64/libmnl.so)
+            [ "$2" = "" ] && return 0
+            grep -q "libcutils.so" "${2}" || "${PATCHELF}" --add-needed "libcutils.so" "${2}"
+            ;;
+        vendor/bin/hw/android.hardware.lights-service.mediatek)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "android.hardware.light-V1-ndk_platform.so" "android.hardware.light-V1-ndk.so" "${2}"
+            ;;
+        vendor/bin/hw/android.hardware.media.c2@1.2-mediatek|vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b)
+            [ "$2" = "" ] && return 0
+            grep -q "libstagefright_foundation-v33.so" "${2}" || "${PATCHELF}" --add-needed "libstagefright_foundation-v33.so" "${2}"
+            "${PATCHELF}" --replace-needed "libavservices_minijail_vendor.so" "libavservices_minijail.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_hidl@1.0.so" "libcodec2_hidl@1.0-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_hidl@1.1.so" "libcodec2_hidl@1.1-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_hidl@1.2.so" "libcodec2_hidl@1.2-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
+            ;;
+        vendor/lib64/libcodec2_hidl@1.0-v31.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libcodec2_hidl_plugin.so" "libcodec2_hidl_plugin-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
+            grep -q "libbase_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbase_shim.so" "${2}"
+            ;;
+        vendor/lib64/libcodec2_hidl@1.1-v31.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libcodec2_hidl@1.0.so" "libcodec2_hidl@1.0-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_hidl_plugin.so" "libcodec2_hidl_plugin-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
+            grep -q "libbase_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbase_shim.so" "${2}"
+            ;;
+        vendor/lib64/libcodec2_hidl@1.2-v31.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libcodec2_hidl@1.0.so" "libcodec2_hidl@1.0-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_hidl@1.1.so" "libcodec2_hidl@1.1-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_hidl_plugin.so" "libcodec2_hidl_plugin-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
+            grep -q "libbase_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbase_shim.so" "${2}"
+            ;;
+        vendor/lib64/libcodec2_hidl_plugin-v31.so|vendor/lib64/libsfplugin_ccodec_utils-v31.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
+            ;;
+        vendor/lib64/libcodec2_mtk_c2store.so|vendor/lib64/libcodec2_mtk_vdec.so|vendor/lib64/libcodec2_mtk_venc.so|vendor/lib64/libcodec2_vpp_qt_plugin.so|vendor/lib64/libcodec2_vpp_rs_plugin.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libcodec2_soft_common.so" "libcodec2_soft_common-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libsfplugin_ccodec_utils.so" "libsfplugin_ccodec_utils-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libstagefright_foundation.so" "libstagefright_foundation-v33.so" "${2}"
+            ;;
+        vendor/lib64/libcodec2_soft_common-v31.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libsfplugin_ccodec_utils.so" "libsfplugin_ccodec_utils-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libstagefright_foundation.so" "libstagefright_foundation-v33.so" "${2}"
+            ;;
+        vendor/lib64/libcodec2_vndk-v31.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libstagefright_foundation.so" "libstagefright_foundation-v33.so" "${2}"
+            grep -q "libui_shim.so" "${2}" || "${PATCHELF}" --add-needed "libui_shim.so" "${2}"
+            ;;
+        vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml)
+            [ "$2" = "" ] && return 0
+            sed -i 's/1.1/1.2/g' "${2}"
+            ;;
+        vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron)
+            [ "$2" = "" ] && return 0
+            grep -q "libbase_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbase_shim.so" "${2}"
+            ;;
+        vendor/lib*/libnvram.so|vendor/lib*/libsysenv.so)
+            [ "$2" = "" ] && return 0
+            grep -q "libbase_shim.so" "${2}" || "${PATCHELF}" --add-needed "libbase_shim.so" "${2}"
+            ;;
+        vendor/lib64/hw/android.hardware.thermal@2.0-impl.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
+            ;;
+        vendor/lib64/libaalservice.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "libsensorndkbridge-v31.so" "${2}"
+            ;;
     esac
 }
 
