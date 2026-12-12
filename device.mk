@@ -172,8 +172,7 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.composer@2.2-resources.vendor \
     android.hardware.graphics.composer@2.3.vendor \
     android.hardware.graphics.composer@2.3-service \
-    android.hardware.memtrack@1.0-impl \
-    android.hardware.memtrack@1.0-service \
+    android.hardware.memtrack-service.mediatek-mali \
     android.hidl.allocator@1.0.vendor \
     libdrm.vendor \
     libpower.vendor:64 \
