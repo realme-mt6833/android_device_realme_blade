@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "TetheringResOverlayBlade",
+    theme: "TetheringResOverlayBlade",
+    sdk_version: "current",
+    vendor: true,
+}

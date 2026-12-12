@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "SettingsOverlayBlade",
+    theme: "SettingsOverlayBlade",
+    sdk_version: "current",
+    vendor: true,
+}

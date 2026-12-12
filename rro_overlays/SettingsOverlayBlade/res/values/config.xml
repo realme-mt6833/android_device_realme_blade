@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <bool name="config_show_peak_refresh_rate_switch">true</bool>
+    <bool name="config_show_smooth_display">true</bool>
+    <integer name="enrollment_collect_time">100</integer>
+    <integer name="enrollment_message_display_time_limit">0</integer>
+    <integer name="enrollment_progress_minimum_time_display">0</integer>
+</resources>

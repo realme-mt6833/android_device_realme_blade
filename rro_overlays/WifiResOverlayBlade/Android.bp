@@ -1,0 +1,6 @@
+runtime_resource_overlay {
+    name: "WifiResOverlayBlade",
+    theme: "WifiResOverlayBlade",
+    sdk_version: "current",
+    vendor: true,
+}
