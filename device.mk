@@ -262,10 +262,6 @@ PRODUCT_PACKAGES += \
     android.hardware.media.c2@1.2.vendor \
     android.hardware.media.omx@1.0-service \
     libavservices_minijail.vendor \
-    libavservices_minijail_vendor \
-    libcodec2_hidl@1.0.vendor \
-    libcodec2_hidl@1.1.vendor \
-    libcodec2_hidl@1.2.vendor \
     libcodec2_soft_common.vendor \
     libcodec2_vndk.vendor \
     libexpat.vendor \
