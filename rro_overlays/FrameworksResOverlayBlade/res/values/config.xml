@@ -40,7 +40,7 @@
     <integer name="config_shortPressOnPowerBehavior">1</integer>
 
     <string name="config_dozeComponent">com.android.systemui/com.android.systemui.doze.DozeService</string>
-    <string name="config_mainBuiltInDisplayCutout">M -76,0 C -54,0 -47,18 -40,48 C -33,78 -19,96 0,96 C 19,96 33,78 40,48 C 47,18 54,0 76,0 Z</string>
+    <string name="config_mainBuiltInDisplayCutout">M85.0648,76.9627 C40.3077,76.9558 11.9534,76.9546 0.00285901,76.9627 C-11.9484,76.9673 -40.3042,76.9688 -85.063,76.9627 L-85.063,-4.2452e-13 L85.0648,-4.2452e-13 L85.0648,76.9627 Z</string>
     <string name="config_mainBuiltInDisplayCutoutRectApproximation">M -57,0 L -57,96 L 57,96 L 57,0 Z</string>
 
     <string-array name="config_biometric_sensors" translatable="false">
