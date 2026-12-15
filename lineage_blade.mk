@@ -13,6 +13,8 @@ $(call inherit-product, device/realme/blade/device.mk)
 # Inherit some common LineageOS stuff
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+-include vendor/lineage-priv/keys/keys.mk
+
 PRODUCT_NAME := lineage_blade
 PRODUCT_DEVICE := blade
 PRODUCT_BRAND := realme
