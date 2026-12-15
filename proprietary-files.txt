@@ -1327,7 +1327,7 @@ vendor/lib64/egl/libMEOW_qt.so
 vendor/lib64/egl/libMEOW_trace.so
 vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so
 vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
-vendor/lib64/hw/gralloc.default.so:vendor/lib64/hw/gralloc.mt6833.so
+vendor/lib64/hw/gralloc.default.so:SYMLINK=vendor/lib64/hw/gralloc.mt6833.so
 vendor/lib64/hw/hwcomposer.mt6833.so
 vendor/lib64/hw/vendor.mediatek.hardware.mms@1.6-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.pq@2.15-impl.so
