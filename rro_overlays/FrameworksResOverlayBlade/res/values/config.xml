@@ -40,21 +40,12 @@
     <integer name="config_shortPressOnPowerBehavior">1</integer>
 
     <string name="config_dozeComponent">com.android.systemui/com.android.systemui.doze.DozeService</string>
-    <string name="config_mainBuiltInDisplayCutout">M85.0648,76.9627 C40.3077,76.9558 11.9534,76.9546 0.00285901,76.9627 C-11.9484,76.9673 -40.3042,76.9688 -85.063,76.9627 L-85.063,-4.2452e-13 L85.0648,-4.2452e-13 L85.0648,76.9627 Z</string>
-    <string name="config_mainBuiltInDisplayCutoutRectApproximation">M -57,0 L -57,96 L 57,96 L 57,0 Z</string>
+    <string name="config_mainBuiltInDisplayCutout">M-48,0 L-48,10 C-48,36.51 -26.51,58 0,58 C26.51,58 48,36.51 48,10 L48,0 Z</string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation">M -48,0 L -48,58 L 48,58 L 48,0 Z</string>
 
     <string-array name="config_biometric_sensors" translatable="false">
         <item>0:2:15</item>
     </string-array>
-
-    <bool name="config_is_powerbutton_fps" translatable="false">true</bool>
-
-    <array name="config_sfps_sensor_props" translatable="false">
-        <item></item>
-        <item>1080</item>
-        <item>970</item>
-        <item>130</item>
-    </array>
 
     <integer-array name="config_autoBrightnessLevels">
         <item>128</item>
@@ -111,6 +102,27 @@
         <item>mobile_ia,14,0,2,-1,true</item>
         <item>mobile_emergency,15,0,2,-1,true</item>
     </string-array>
+
+    <!-- An array of arrays of side fingerprint sensor properties relative to each display.
+         Note: this value is temporary and is expected to be queried directly
+         from the HAL in the future. -->
+    <array name="config_sfps_sensor_props" translatable="false">
+            <item></item>      <!--displayId-->
+            <item>0</item>     <!-- sensorLocationX -->
+            <item>1204</item>  <!-- sensorLocationY -->
+            <item>361</item>   <!-- sensorRadius -->
+    </array>
+
+    <!-- Indicates whether device has a power button fingerprint sensor. -->
+    <bool name="config_is_powerbutton_fps" translatable="false" >true</bool>
+
+    <!-- When each intermediate SFPS enroll stage ends, as a fraction of total progress. -->
+    <string-array name="config_sfps_enroll_stage_thresholds" translatable="false">
+        <item>0</item> <!-- [-1 // <0/25] No animation 1x -->
+        <item>0.35</item> <!-- [0 to 8 // <9/25] Pad center 9x -->
+        <item>0.5</item> <!-- [9 to 12 // <13/25] Tip 4x -->
+        <item>0.75</item> <!-- [13 to 18 // <19/25] Left 6x -->
+    </string-array> <!-- [19 to 24 // <25/25] Right 6x -->
 
     <!-- Enable Zram writeback feature to allow unused pages in zram be written to flash. -->
     <bool name="config_zramWriteback">true</bool>
