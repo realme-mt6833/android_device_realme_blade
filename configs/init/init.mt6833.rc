@@ -121,14 +121,6 @@ on fs
     write /sys/kernel/mm/swap/vma_ra_enabled false
     swapon_all /vendor/etc/fstab.enableswap
 
-#ifdef OPLUS_FEATURE_PHOENIX
-#Martin.li@Stability,2021/5/26 fix system process have no access to /mnt/vendor
-#use /mnt/oplus/op2 instead
-    mkdir /mnt/oplus
-    mkdir /mnt/oplus/op2
-    restorecon_recursive /mnt/oplus/
-    mount ext4 /mnt/vendor/oplusreserve /mnt/oplus/op2 bind
-#endif
 
 on fs
     mount iso9660 loop@/vendor/etc/iAmCdRom.iso /mnt/cd-rom ro
@@ -1052,39 +1044,6 @@ on property:sys.boot_completed=1
     write /proc/bootprof 0
     write /proc/mtprintk ${persist.vendor.uartconsole.enable}
 
-#service dpfd /vendor/bin/dpfd
-#	user root
-#	group system media
-
-#
-#  External Modme control related services
-#
-
-#
-#  Modem related services (Begin)
-#
-##Add by T.Zh for ppp daemon
-#service pppd /system/bin/pppd file /data/misc/ppp/ppp_options
-#    user root
-#    disabled
-#    oneshot
-#
-##
-#
-#  Modem related services (End)
-#
-
-#add for power-off alarm
-#service poad /vendor/bin/poad
-#    class main
-#    user system
-#    group system
-#    oneshot
-
-#service BGW /vendor/xbin/BGW
-#	user system
-#	group gps system radio
-#	class main
 
 # Battery info
 on property:persist.vendor.mediatek.fg.disable=1

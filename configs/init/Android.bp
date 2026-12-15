@@ -79,10 +79,3 @@ prebuilt_etc {
     src: "ueventd.mtk.rc",
     vendor: true,
 }
-
-prebuilt_etc {
-    name: "ueventd.oplus.rc",
-    filename: "ueventd.rc",
-    src: "ueventd.oplus.rc",
-    device_specific: true,
-}

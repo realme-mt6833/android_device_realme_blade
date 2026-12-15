@@ -396,6 +396,7 @@ PRODUCT_PACKAGES += \
 # Init
 PRODUCT_PACKAGES += \
     fstab.mt6833 \
+    fstab.enableswap \
     init.connectivity.rc \
     init.modem.rc \
     init.mt6833.rc \
@@ -404,8 +405,7 @@ PRODUCT_PACKAGES += \
     init.project.rc \
     init.recovery.mt6833.rc \
     init.sensor_2_0.rc \
-    ueventd.mtk.rc \
-    ueventd.oplus.rc
+    ueventd.mtk.rc
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/init/fstab.mt6833:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.mt6833 \
