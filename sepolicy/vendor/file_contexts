@@ -16,3 +16,5 @@
 
 # Touch
 /(odm|vendor/odm)/bin/hw/vendor-oplus-hardware-touch-V2-service u:object_r:hal_lineage_touch_default_exec:s0
+
+/dev/socket/hidl2touchdaemon_(client|server)    u:object_r:hal_lineage_touch_socket:s0
