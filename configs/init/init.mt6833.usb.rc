@@ -296,12 +296,7 @@ property:sys.usb.configfs=1 && property:vendor.usb.ffs.ptp.ready=1
 ### start adbd at init.usb.configfs.rc ###
 on property:sys.usb.config=ptp,adb && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-#ifndef OPLUS_FEATURE_CHG_BASIC
-#xing.xiong@BSP.Kernel.Debug, 2018/09/27, Modify for OPPO VID&PID
-#    setprop vendor.usb.pid 0x200C
-#else
     setprop vendor.usb.pid 0x2772
-#endif
 on property:sys.usb.config=ptp,adb && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x200D
@@ -334,12 +329,7 @@ property:vendor.usb.acm_enable=0 && property:sys.usb.configfs=1 && property:vend
 ### main function : rndis ###
 on property:sys.usb.config=rndis && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-#ifndef OPLUS_FEATURE_CHG_BASIC
-#xing.xiong@BSP.Kernel.Debug, 2018/09/27, Modify for OPPO VID&PID
-#    setprop vendor.usb.pid 0x2004
-#else
     setprop vendor.usb.pid 0x276A
-#endif
 
 on property:sys.usb.config=rndis && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
