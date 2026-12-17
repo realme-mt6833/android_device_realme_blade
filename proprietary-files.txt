@@ -935,7 +935,6 @@ odm/lib64/libCamera_hi556mipirawblade_FaceBeauty_Capture.so
 odm/lib64/libCamera_hi556mipirawblade_FaceBeauty_Capture_Bining.so
 odm/lib64/libCamera_hi556mipirawblade_FaceBeauty_Capture_NoFace.so
 odm/lib64/libCamera_hi556mipirawblade_FaceBeauty_Scene_Preview.so
-odm/lib64/libCamera_hi556mipirawblade_FaceUnlock.so
 odm/lib64/libCamera_hi556mipirawblade_Face_Capture.so
 odm/lib64/libCamera_hi556mipirawblade_Face_SuperNight_Hand_Capture_MFNR.so
 odm/lib64/libCamera_hi556mipirawblade_Face_SuperNight_Hand_Capture_zHDR.so
@@ -1402,7 +1401,6 @@ vendor/lib64/mediadrm/libwvdrmengine.so
 odm/bin/hw/vendor.oplus.hardware.biometrics.fingerprint@2.1-service
 odm/etc/init/vendor.oplus.hardware.biometrics.fingerprint@2.1-service.rc
 odm/etc/vintf/manifest/manifest_oplus_fingerprint.xml
-odm/init.oplus.face.rc
 odm/lib64/anc.capacitive.hal.so
 odm/lib64/anc.hal.so
 odm/lib64/hw/fingerprint.focaltech.default.so
