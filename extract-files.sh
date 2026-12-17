@@ -265,6 +265,14 @@ PYEOF
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --set-soname "libwifi-hal-mtk.so" "${2}"
             ;;
+        *_mipi_raw_blade_tuning.so)
+            [ "$2" = "" ] && return 0
+            for lib in $("${PATCHELF}" --print-needed "${2}" | grep '^libCamera_'); do
+                if ! grep -qE "(^|[/-])${lib//./\\.}([;|:]|$)" "${MY_DIR}/proprietary-files.txt"; then
+                    "${PATCHELF}" --remove-needed "${lib}" "${2}"
+                fi
+            done
+            ;;
     esac
 }
 
