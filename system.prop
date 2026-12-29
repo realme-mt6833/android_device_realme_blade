@@ -1,7 +1,7 @@
-#
-# SPDX-FileCopyrightText: The LineageOS Project
-# SPDX-License-Identifier: Apache-2.0
-#
+# Audio
+ro.audio.silent=0
+ro.audio.usb.period_us=16000
+ro.vendor.qti.va_aosp.support=0
 
 # MediaTek
 ro.mediatek.platform=MT6833
