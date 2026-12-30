@@ -188,6 +188,8 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/framework_compatibi
 
 # WiFi
 PRODUCT_PACKAGES += \
+    wpa_cli \
+    wpa_supplicant \
     TetheringOverlayBlade \
     WifiOverlayBlade
 
