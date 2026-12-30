@@ -160,6 +160,12 @@ function blob_fixup() {
         vendor/bin/hw/android.hardware.gnss-service.mediatek|vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so)
             "${PATCHELF}" --replace-needed "android.hardware.gnss-V1-ndk_platform.so" "android.hardware.gnss-V1-ndk.so" "${2}"
             ;;
+        vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek)
+            "${PATCHELF}" --replace-needed "libwifi-hal.so" "libwifi-hal-mtk.so" "${2}"
+            ;;
+        vendor/etc/init/android.hardware.wifi@1.0-service-lazy-mediatek.rc)
+            sed -i 's|/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy$|/vendor/bin/hw/android.hardware.wifi@1.0-service-lazy-mediatek|' "${2}"
+            ;;
        vendor/bin/mtk_agpsd)
             "${PATCHELF}" --replace-needed "libcrypto.so" "libcrypto-v32.so" "${2}"
             ;;
