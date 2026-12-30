@@ -190,6 +190,8 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += $(DEVICE_PATH)/framework_compatibi
 PRODUCT_PACKAGES += \
     wpa_cli \
     wpa_supplicant \
+    hostapd \
+    hostapd_cli \
     TetheringOverlayBlade \
     WifiOverlayBlade
 
