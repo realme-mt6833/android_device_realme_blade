@@ -108,6 +108,7 @@ function blob_fixup() {
         vendor/lib/libcodec2_mtk_c2store.so|vendor/lib/libcodec2_mtk_vdec.so|vendor/lib/libcodec2_mtk_venc.so|vendor/lib/libcodec2_vpp_qt_plugin.so|vendor/lib/libcodec2_vpp_rs_plugin.so|vendor/lib64/libcodec2_mtk_c2store.so|vendor/lib64/libcodec2_mtk_vdec.so|vendor/lib64/libcodec2_mtk_venc.so|vendor/lib64/libcodec2_vpp_qt_plugin.so|vendor/lib64/libcodec2_vpp_rs_plugin.so)
             "${PATCHELF}" --replace-needed "libcodec2_soft_common.so" "libcodec2_soft_common-v31.so" "${2}"
             "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
+            "${PATCHELF}" --replace-needed "libstagefright_foundation.so" "libstagefright_foundation-v33.so" "${2}"
             "${PATCHELF}" --replace-needed "libsfplugin_ccodec_utils.so" "libsfplugin_ccodec_utils-v31.so" "${2}"
             "${PATCHELF}" --replace-needed "libui.so" "libui-v32.so" "${2}"
             ;;
@@ -138,6 +139,9 @@ function blob_fixup() {
         odm/lib64/libalCFR.so|odm/lib64/libAncHumBokeh.so|odm/lib64/libAncHumBokehPost.so|odm/lib64/libAncHumVideoBase.so|odm/lib64/libcalibverifyW_T.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --remove-rpath "${2}"
+            ;;
+        vendor/lib64/hw/sensors.mt6833.so)
+            "${PATCHELF}" --replace-needed "libstagefright_foundation.so" "libstagefright_foundation-v33.so" "${2}"
             ;;
         vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml)
             sed -i 's/1.1/1.2/g' "${2}"
