@@ -1274,6 +1274,9 @@ vendor/lib64/vendor.oplus.hardware.cameraextension-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk_platform.so
 vendor/lib64/vendor.oplus.hardware.sendextcamcmd-V1-ndk_platform.so
 
+# Charger (firmware)
+odm/firmware/fastchg/216A0/charging_thermal_config_default.txt
+
 # Connectivity
 odm/etc/init/init.vendor.oplus.connectivity.rc
 vendor/etc/init/hw/factory_init.connectivity.common.rc
@@ -1339,6 +1342,16 @@ odm/firmware/tp/22604/LIMIT_TD4160_TRULY.img
 odm/firmware/tp/22631/FW_ICNL9911C_BOE.bin
 odm/firmware/tp/22631/FW_ICNL9911C_BOE_FAE.bin
 odm/firmware/tp/22631/LIMIT_ICNL9911C_BOE.img
+
+# Fuelgauge
+odm/bin/hw/vendor.oplus.hardware.charger@1.0-service
+odm/etc/init/vendor.oplus.hardware.charger@1.0-service.rc
+odm/etc/vintf/manifest/manifest_oplus_charger.xml
+odm/lib/vendor.oplus.hardware.charger@1.0.so
+odm/lib64/vendor.oplus.hardware.charger@1.0.so
+vendor/bin/fuelgauged
+vendor/bin/fuelgauged_nvram
+vendor/lib/libfgauge_gm30.so
 
 # GNSS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
