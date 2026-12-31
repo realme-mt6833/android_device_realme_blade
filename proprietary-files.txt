@@ -1306,6 +1306,25 @@ vendor/etc/init/init.wlan_drv.rc
 vendor/etc/init/init.wmt_drv.rc
 vendor/etc/init/wlan_assistant.rc
 
+# Debug
+vendor/bin/AgentTest
+vendor/bin/aee_dumpstatev
+vendor/bin/aeev
+vendor/bin/dconfig
+vendor/bin/dreport
+vendor/bin/hw/vendor.mediatek.hardware.aee@1.1-service
+vendor/bin/loghidlvendorservice
+vendor/bin/mrdump_tool
+vendor/etc/aee-commit
+vendor/etc/aee-config
+vendor/etc/init/hw/init.aee.rc
+vendor/etc/init/loghidlvendorservice.rc
+vendor/etc/init/mtklog.rc
+vendor/etc/init/vendor.mediatek.hardware.aee@1.1-service.rc
+vendor/lib64/vendor.mediatek.hardware.aee@1.0.so
+vendor/lib64/vendor.mediatek.hardware.aee@1.1.so
+vendor/lib64/vendor.mediatek.hardware.log@1.0.so
+
 # Display (configs)
 odm/bin/hw/vendor.oplus.hardware.displaypanelfeature@1.0-service
 odm/etc/init/vendor.oplus.hardware.displaypanelfeature@1.0-service.rc
@@ -1773,6 +1792,31 @@ vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.1.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so
 vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
 
+# Public libraries
+vendor/etc/public.libraries.txt
+
+# Radio (IMS)
+system/bin/vtservice
+system/etc/init/init.vtservice.rc
+system/etc/sysconfig/com.mediatek.ims.config.xml
+system/framework/mediatek-common.jar
+system/framework/mediatek-ims-base.jar
+system/lib64/libcomutils.so
+system/lib64/libimsma.so
+system/lib64/libimsma_adapt.so
+system/lib64/libimsma_rtp.so
+system/lib64/libimsma_socketwrapper.so
+system/lib64/libmtk_vt_service.so
+system/lib64/libmtk_vt_wrapper.so
+system/lib64/libsignal.so
+system/lib64/libsink.so
+system/lib64/libsource.so
+system/lib64/libvcodec_cap.so
+system/lib64/libvcodec_capenc.so
+system/lib64/libvt_avsync.so
+system/priv-app/ImsService/ImsService.apk
+system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
+
 # Radio
 odm/etc/ecc_list.xml
 odm/lib/vendor.oplus.hardware.radio-V1-ndk_platform.so;MODULE_SUFFIX=_odm
@@ -2023,7 +2067,7 @@ vendor/etc/virtual-spn-conf-by-efgid1.xml
 vendor/etc/virtual-spn-conf-by-efpnn.xml
 vendor/etc/virtual-spn-conf-by-efspn.xml
 vendor/etc/virtual-spn-conf-by-imsi.xml
-vendor/lib/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
+vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE=vendor.mediatek.hardware.videotelephony@1.0-vendor
 vendor/lib/libasn1c_core.so
 vendor/lib/libasn1c_mapi.so
 vendor/lib/libasn1c_mdmi.so
@@ -2231,6 +2275,26 @@ vendor/lib64/soter_attk_provision.so
 vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.0.so
 vendor/lib64/vendor.mediatek.hardware.keymaster_attestation@1.1.so
 vendor/lib64/vendor.trustonic.hardware.soter-V1-ndk_platform.so
+
+# UFS firmware
+odm/firmware/ufs/MICRON-MT128GASAO4U21.bin
+odm/firmware/ufs/MICRON-MT128GAXAU2U22.bin
+odm/firmware/ufs/MICRON-MT256GAXAU4U22.bin
+odm/firmware/ufs/move_target_ufs_fw_to_oplusreserve1.sh
+odm/firmware/ufs/SAMSUNG-KM2L9001CM-B518.bin
+odm/firmware/ufs/SAMSUNG-KM5P9001DM-B424.bin
+odm/firmware/ufs/SAMSUNG-KM8F8001MM-B813.bin
+odm/firmware/ufs/SAMSUNG-KM8F9001JM-B813.bin
+odm/firmware/ufs/SAMSUNG-KM8V9001JM-B813.bin
+odm/firmware/ufs/SKhynix-H9HQ15AECMBDAR.bin
+odm/firmware/ufs/SKhynix-H9QT1GGBN6X129.bin
+odm/firmware/ufs/SKhynix-HN8T062EHKX039.bin
+odm/firmware/ufs/SKhynix-HN8T162EHKX041.bin
+odm/firmware/ufs/YMTC-YMUS7A4TB2A2C1.bin
+odm/firmware/ufs/YMTC-YMUS7B2TE1A2C1.bin
+odm/firmware/ufs/YMTC-YMUS8A4TB3A2C1.bin
+odm/firmware/ufs/YMTC-YMUS8B2TE2A2C1.bin
+odm/firmware/ufs/YMTC-YMUS9B2TE3A2C1.bin
 
 # USB
 vendor/bin/hw/android.hardware.usb@1.2-service-mediatekv2

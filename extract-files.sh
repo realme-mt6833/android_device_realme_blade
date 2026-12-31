@@ -136,6 +136,9 @@ function blob_fixup() {
             "${PATCHELF}" --replace-needed "libui.so" "libui-v32.so" "${2}"
             "${PATCHELF}" --replace-needed "libstagefright_foundation.so" "libstagefright_foundation-v33.so" "${2}"
             ;;
+        vendor/etc/init/hw/init.aee.rc)
+            sed -i '/^\s*\(start\|stop\) aee_aedv\(64\(_v2\)\?\)\?$/d' "${2}"
+            ;;
         vendor/lib64/libsfplugin_ccodec_utils-v31.so)
             "${PATCHELF}" --replace-needed "libcodec2_vndk.so" "libcodec2_vndk-v31.so" "${2}"
             ;;
