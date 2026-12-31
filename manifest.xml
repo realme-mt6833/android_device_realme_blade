@@ -189,6 +189,11 @@
         <fqname>@1.0::IVideoTelephony/default</fqname>
     </hal>
     <hal format="hidl">
+        <name>android.hardware.gatekeeper</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.0::IGatekeeper/default</fqname>
+    </hal>
+    <hal format="hidl">
         <name>vendor.oplus.hardware.appradio</name>
         <transport>hwbinder</transport>
         <fqname>@1.0::IOplusAppRadio/oplus_app_slot1</fqname>
