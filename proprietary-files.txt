@@ -1313,7 +1313,6 @@ odm/etc/vintf/manifest/manifest_oplus_displaypanelfeature.xml
 odm/lib/vendor.oplus.hardware.displaypanelfeature@1.0.so
 odm/lib64/vendor.oplus.hardware.displaypanelfeature@1.0.so
 
-
 # Display (firmware)
 odm/firmware/tp/22604/FW_ICNL9911C_TXD.bin
 odm/firmware/tp/22604/FW_ICNL9911C_TXD_FAE.bin
