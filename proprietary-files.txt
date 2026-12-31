@@ -703,7 +703,6 @@ vendor/lib64/vendor.mediatek.hardware.audio@7.1.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.1.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so
 
-
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek
 vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc
@@ -1276,6 +1275,10 @@ vendor/lib64/vendor.oplus.hardware.sendextcamcmd-V1-ndk_platform.so
 
 # Charger (firmware)
 odm/firmware/fastchg/216A0/charging_thermal_config_default.txt
+
+# Chipinfo
+vendor/bin/chipinfo
+vendor/etc/init/chipinfo_init.rc
 
 # Connectivity
 odm/etc/init/init.vendor.oplus.connectivity.rc
