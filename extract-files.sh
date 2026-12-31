@@ -144,6 +144,9 @@ function blob_fixup() {
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --replace-needed "libsensorndkbridge.so" "libsensorndkbridge-v31.so" "${2}"
             ;;
+        vendor/bin/hw/vendor.mediatek.hardware.mtkpower@1.0-service|vendor/lib64/android.hardware.power-service-mediatek.so)
+            "${PATCHELF}" --replace-needed "android.hardware.power-V2-ndk_platform.so" "android.hardware.power-V2-ndk.so" "${2}"
+            ;;
         odm/lib64/libalCFR.so|odm/lib64/libAncHumBokeh.so|odm/lib64/libAncHumBokehPost.so|odm/lib64/libAncHumVideoBase.so|odm/lib64/libcalibverifyW_T.so)
             [ "$2" = "" ] && return 0
             "${PATCHELF}" --remove-rpath "${2}"
