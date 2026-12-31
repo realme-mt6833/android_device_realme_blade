@@ -81,6 +81,16 @@ PRODUCT_COPY_FILES += \
     system/core/libprocessgroup/profiles/cgroups_30.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
     system/core/libprocessgroup/profiles/task_profiles_30.json:$(TARGET_COPY_OUT_VENDOR)/etc/task_profiles.json
 
+# DRM
+PRODUCT_PACKAGES += \
+    android.hardware.cas@1.2-service-lazy \
+    android.hardware.drm-service-lazy.clearkey \
+    libclearkeycasplugin \
+    libdrmclearkeyplugin \
+    libmockdrmcryptoplugin \
+    libprotobuf-cpp-full.vendor \
+    libprotobuf-cpp-lite.vendor
+
 # Gatekeeper
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
