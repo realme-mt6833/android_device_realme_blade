@@ -182,6 +182,16 @@ function blob_fixup() {
         vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so)
             "${PATCHELF}" --replace-needed "libutils.so" "libutils-v32.so" "${2}"
             ;;
+        vendor/lib*/lib3a.ae.stat.so|\
+        vendor/lib*/lib3a.flash.so|\
+        vendor/lib*/lib3a.sensors.color.so|\
+        vendor/lib*/lib3a.sensors.flicker.so|\
+        vendor/lib*/libaaa_ltm.so)
+            grep -q "liblog.so" "${2}" || "${PATCHELF}" --add-needed "liblog.so" "${2}"
+            ;;
+        vendor/lib64/libmnl.so)
+            grep -q "libcutils.so" "${2}" || "${PATCHELF}" --add-needed "libcutils.so" "${2}"
+            ;;
     esac
 }
 
