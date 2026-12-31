@@ -1075,7 +1075,7 @@ vendor/lib64/libSonyIMX386PdafLibrary.so
 vendor/lib64/libSonyIMX386PdafLibraryWrapper.so
 vendor/lib64/libSonyIMX519PdafLibrary.so
 vendor/lib64/libSonyIMX519PdafLibraryWrapper.so
-vendor/lib64/libVDBlurless.so
+vendor/lib64/libVDBlurless.so;FIX_SONAME
 vendor/lib64/lib_bsscore.so
 vendor/lib64/lib_rectify.so
 vendor/lib64/libaaa_ltm.so
